@@ -1,0 +1,1 @@
+# procore-submittal-workflow-template
