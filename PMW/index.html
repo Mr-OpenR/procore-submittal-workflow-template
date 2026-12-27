@@ -1,0 +1,152 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PMW • Project workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#152c40;font:15px/1.5 "Segoe UI",Arial,sans-serif}header{background:#0f2c42;color:white;display:flex;align-items:center;padding:16px 4%;gap:20px}header b{font-size:24px;letter-spacing:2px}main{margin:28px auto;padding:0 4%;max-width:1500px}nav{display:flex;gap:5px;flex-wrap:wrap;background:white;padding:8px 4%;border-bottom:1px solid #dce4eb}button,input,select,textarea{font:inherit;border:1px solid #cddbe2;background:white;color:inherit;padding:8px 12px;border-radius:7px;max-width:100%}button{font-weight:600;cursor:pointer}button:hover,.on{background:#d6efea;color:#006457}nav button{border:none}button.primary{background:#007566;color:white;border-color:#007566}button.primary:hover{background:#005447}header select,header button{color:#123}h1{font-size:28px;letter-spacing:-.7px;margin:0}h2{font-size:19px;margin:0 0 10px}small,.muted{color:#526c7c}section,.card{background:white;border:1px solid #dae4ec;border-radius:12px;padding:20px;margin:15px 0;overflow:auto}.row,.cards{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.card{flex:1;min-width:150px;margin-bottom:0;border-top:3px solid #198979}.card b{display:block;font-size:29px}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:11px 9px;border-bottom:1px solid #e4eaef}th{background:#f4f7fa;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#516678}tr:hover{background:#f4fbfa}.pill{background:#def3eb;border-radius:5px;color:#07574d;padding:4px 8px;font-size:13px;display:inline-block}.warn{background:#fff2d9;color:#824710;padding:10px;border-radius:6px;margin:8px 0}.grow{flex:1}label{display:block;margin:10px 0}label input:not([type=checkbox]),label select,textarea{width:100%;display:block;margin-top:4px}.gate{max-width:460px;margin:7vh auto;padding:32px}.gate button{width:100%}input[type=checkbox]{width:17px;height:17px;accent-color:#007566}.step{border-left:4px solid #007566}.step select{min-width:200px}.diff{background:#fff2d9}#notice{position:fixed;bottom:26px;right:4%;padding:14px;background:#102e45;color:white;border-radius:7px;max-width:75%;z-index:10}#notice:empty{display:none}footer{margin:38px 4%;font-size:13px;color:#587083}@media print{nav,button,footer,#notice,.hide,header{display:none}section{overflow:visible;padding:4px}main{padding:0}body{background:white;font-size:10pt}tr{break-inside:avoid}}
+.maphead{background:#123346;color:white}.maphead small{color:#a9d4df;letter-spacing:1.5px}.maphead h1{margin:6px 0 12px}.maphead .pill{color:white;background:#295367}.ct{display:flex;align-items:center;gap:12px;border-left:4px solid var(--ink);color:var(--ink);padding:6px 11px;margin:12px 0 8px;background:#f2f6f9}.ct span{margin-left:auto;font-size:13px}.track{padding-left:56px}.node{position:relative}.node section{margin:0 0 28px;overflow:visible}.node:not(:last-child):before{content:"";position:absolute;left:-36px;top:42px;bottom:-43px;border-left:2px solid #7fb5b0}.node:not(:last-child):after{content:"";position:absolute;left:-40px;bottom:-10px;border:solid #368a81;border-width:0 2px 2px 0;transform:rotate(45deg);width:8px;height:8px}.number{position:absolute;left:-55px;top:15px;background:#0c6c61;color:white;width:40px;text-align:center;line-height:40px;border-radius:50%}.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 16px}.member{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px;border-bottom:1px solid #e2ebee}.member b{overflow-wrap:anywhere;font-weight:500}.tag,.timing{display:inline-block;font-size:12px;padding:3px 8px;border-radius:5px;background:#e7edf3;color:#324d66;font-weight:600}.must{background:#d7f1e5;color:#065942}.vacant{color:#91410c}.condition{color:#425e73}.node h2{margin:0}.timing{font-size:14px}
+@media print{.node,.member,.ct{break-inside:avoid}.ct{break-after:avoid}.track{padding-left:46px}.maphead,.maphead small,.maphead .pill,.number{color:black;background:white}.number{left:-44px}.node:not(:last-child):before,.node:not(:last-child):after{display:none}.members{grid-template-columns:1fr 1fr}.member{font-size:10pt}.tag{font-size:9pt}.node section{margin-bottom:8px}}
+</style><div id="app"></div><div id="notice"></div><footer>PMW Portable 1.2 &nbsp; / &nbsp; Local workspace &nbsp; · &nbsp; Manual Procore implementation &nbsp; · &nbsp; © 2026 Muhammad Rehan Saghir</footer>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),val=id=>$(id).value.trim(),btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+E(t)+'</button>',primary=(t,f)=>btn(t,f,'primary'),opts=(list,v)=>list.map(a=>'<option '+(a===v?'selected':'')+'>'+E(a)+'</option>').join(''),field=(t,id,v='',type='text')=>'<label>'+t+'<input id="'+id+'" type="'+type+'" value="'+E(v)+'"></label>',table=(cols,rows)=>'<table><thead><tr>'+cols.split('|').map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>',pill=s=>'<span class=pill>'+E(s)+'</span>',warn=s=>'<div class=warn>'+E(s)+'</div>'
+let token='',S,P,U,pr='',page=0,admin,edit,key,kind,keys,companies,requests,tm
+function msg(s){$('notice').textContent=s;clearTimeout(tm);tm=setTimeout(()=>$('notice').textContent='',6000)}
+async function call(action,data={}){
+ let r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json',Authorization:token},body:JSON.stringify({action,pr,...data})})
+ if(action==='pdf'&&r.ok)return r.blob()
+ let a=await r.json();if(!r.ok){msg(a.error);if(a.error==='Sign in again')gate();throw Error(a.error)}return a
+}
+async function gate(){
+ let setup=(await call('hello')).setup
+ $('app').innerHTML='<header><b>PMW</b> Manpower & Workflow Management</header><section class=gate><small>WINDOWS &nbsp; / &nbsp; PORTABLE EDITION</small><h1>'+(setup?'Set up your workspace':'Sign in')+'</h1><p>'+(setup?'Create your first project and administrator account. Use at least 12 characters. Keep the password safe.':'Use your local PMW account.')+'</p><form id=auth>'+field('Username','login')+(setup?field('Full name','name')+field('Project code (letters and numbers)','firstProject')+field('Administrator company','firstCo'):'')+field('Password','pw','','password')+'<button class=primary>'+(setup?'Create administrator':'Sign in')+'</button></form></section>'
+ $('auth').onsubmit=async ev=>{ev.preventDefault();let x={login:val('login'),pw:$('pw').value,name:$('name')?.value};if(setup)await call('setup',{...x,pr:val('firstProject'),co:val('firstCo')});token=(await call('login',x)).token;page=0;pr='';await load()}
+}
+async function logout(){await call('logout');token='';gate()}
+async function load(n=page){S=await call('read');U=S.user;admin=U.role==='Admin';pr=pr||Object.keys(S.projects).sort()[0];P=S.projects[pr];companies=[...new Set([U.co,...Object.values(P.people).map(z=>z.co),...S.users.filter(z=>z.project===pr).map(z=>z.co)])].filter(a=>a!=='UNCONFIRMED');requests=S.requests.filter(q=>q.pr===pr).reverse();go(n)}
+function go(n){
+ page=n;let tabs=['Overview','Manpower','Workflows','Requests','My account'];if(admin)tabs.push('Administration','Audit log')
+ $('app').innerHTML='<header><b>PMW</b><span class=grow>Manpower & Workflow Management</span><select onchange="pr=this.value;load(0)">'+opts(Object.keys(S.projects).sort(),pr)+'</select>'+E(U.name)+' · '+U.role+btn('Sign out','logout()')+'</header><nav>'+tabs.map((t,j)=>btn(t,'load('+j+')',j===n?'on':'')).join('')+'</nav><main id=body></main>'
+ $('body').innerHTML=[home,staff,flows,queue,account,settings,audit][n]();window.scrollTo(0,0)
+}
+const can=()=>admin||U.role==='DC',rows=f=>f.steps.flatMap(a=>a.rows),rule=a=>{let n=a.rows.filter(r=>r.m).length;return n?n+' mandatory':'Any one must act'},issues=f=>[...f.flags,...(rows(f).some(r=>!r.id)?['Unassigned']:[])],impact=k=>Object.keys(P.flows).filter(t=>rows(P.flows[t]).some(r=>r.id===k))
+function home(){
+ let fs=Object.values(P.flows),slots=fs.flatMap(rows)
+ return '<small>PROJECT WORKSPACE / '+E(pr)+'</small><h1>Control register</h1><div class=cards>'+[['Staff names',Object.keys(P.people).length],['Workflows',fs.length],['Positions',slots.length],['Unassigned',slots.filter(r=>!r.id).length],['Open requests',requests.filter(q=>!['Closed','Returned'].includes(q.status)).length]].map(([a,b])=>'<div class=card>'+a+'<b>'+b+'</b></div>').join('')+'</div><section><h2>Company revisions</h2><div class=row>'+Object.entries(P.rev).map(([a,b])=>pill(a+'  /  Rev. '+String(b).padStart(2,'0'))).join(' ')+'</div><p class=muted>Start in Administration. Add separate QC and PM accounts for each requesting company, then register your staff. Revisions advance after implementation.</p></section><section><div class=row><h2 class=grow>Workflows needing review</h2>'+btn('All workflows','go(2)')+'</div>'+flowTable(true)+'</section>'+queue(true)
+}
+function tools(t,add){return '<div class=row><h1 class=grow>'+t+'</h1><input placeholder="Search register" oninput="filterRows(this.value)">'+btn('Export CSV','csv()')+(add||'')+'</div>'}
+function filterRows(q){document.querySelectorAll('tbody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q.toLowerCase()))}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function csv(){let a=[...document.querySelectorAll('table tr:not([hidden])')].filter((r,i)=>i===0||!r.querySelector('th')).map(r=>[...r.cells].filter(c=>!c.querySelector('button')).map(c=>'"'+c.innerText.replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');download(new Blob(['\ufeff',a]),pr+'-register.csv')}
+function exportSteps(){
+ let data=[['Project','Template','Step','Role','Name','Company','Mandatory','Days','Source rule','Computed rule','Flags']]
+ for(let [k,f] of Object.entries(P.flows))f.steps.forEach((s,j)=>s.rows.forEach(r=>data.push([pr,k,j+1,s.role,P.people[r.id]?.name||'',r.co,r.m?'Yes':'No',s.days,s.rule,rule(s),issues(f).join(' / ')])))
+ download(new Blob(['\ufeff',data.map(row=>row.map(v=>'"'+String(v).replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')]),pr+'-all-steps.csv')
+}
+let vf,vt,viewMode,draftView
+function groupByCo(items){
+ const groups=new Map()
+ for(const x of items){const co=x.co||'UNCONFIRMED';if(!groups.has(co))groups.set(co,[]);groups.get(co).push(x)}
+ return Array.from(groups).sort(([a],[b])=>a.localeCompare(b))
+}
+function tint(c){return ['#006959','#25529c','#704196','#934318','#145773','#975213'][Array.from(c).reduce((a,b)=>(a*31+b.codePointAt(0))%6,0)]}
+function coTitle(c,sub){return '<div class="ct" style="--ink:'+tint(c)+'"><b>'+E(c==='UNCONFIRMED'?'Company unconfirmed':c)+'</b><span>'+E(sub)+'</span></div>'}
+function countText(n,label){return n+' '+label+(n===1?'':'s')}
+function showStaff(){
+ const query=$('staffSearch').value.trim().toLowerCase(),co=val('staffCo')
+ let list=keys.map((k,j)=>({...P.people[k],j,k})).filter(a=>(!co||a.co===co)&&[a.name,a.co,a.job,a.email].join(' ').toLowerCase().includes(query))
+ $('staffList').innerHTML=groupByCo(list).map(([c,m])=>'<section>'+coTitle(c,m.length+' staff · '+m.filter(a=>a.active).length+' active')+table('Name|Company|Designation|Email|Templates|Status|Open',m.map(a=>[E(a.name),E(a.co),E(a.job),E(a.email),impact(a.k).length,pill(a.active?'Active':'Inactive'),btn('Details','person('+a.j+')')]))+'</section>').join('')||'<section>No matching staff.</section>'
+}
+function staff(){
+ keys=Object.keys(P.people).filter(k=>admin||P.people[k].co===U.co).sort()
+ let cos=groupByCo(keys.map(k=>P.people[k])).map(([c])=>c)
+ queueMicrotask(()=>{if($('staffList'))showStaff()})
+ return '<div class=row><h1 class=grow>Manpower</h1><select aria-label="Company" id=staffCo onchange="showStaff()"><option value="">All companies</option>'+opts(cos,'')+'</select><input id=staffSearch placeholder="Search staff" oninput="showStaff()">'+btn('Export CSV','csv()')+(can()?primary('Add employee','person(-1)'):'')+'</div><div id=staffList></div>'
+}
+function visual(j){
+ draftView=j===-1;vf=draftView?edit:P.flows[keys[j]];vt=draftView?(key||val('name')||'New workflow'):keys[j]
+ if(draftView)$('body').hidden=true
+ const root=document.createElement('main');root.id='mapRoot';$('body').after(root);$('body').hidden=true
+ root.innerHTML='<div class="row hide">'+btn(draftView?'Return to editor':'Back to register','closeVisual()')+'<span class=grow></span>'+btn('Print / Save PDF','print()')+(!draftView&&can()?primary('Edit workflow','closeVisual();workflow('+j+')'):'')+'</div><section class=maphead><small>'+E(pr)+' &nbsp; / &nbsp; '+(draftView?'DRAFT PREVIEW':'WORKFLOW MAP')+'</small><h1>'+E(vt)+'</h1><div id=stats></div></section><div class="row hide">'+btn('Step sequence','renderMap(0)')+btn('People by company','renderMap(1)')+'</div><div id=diagram></div>'
+ renderMap(0);window.scrollTo(0,0)
+}
+function closeVisual(){$('mapRoot')?.remove();$('body').hidden=false}
+function renderMap(mode){
+ viewMode=mode
+ let slots=rows(vf),staffCount=new Set(slots.filter(r=>r.id).map(r=>r.id)).size,empty=slots.filter(r=>!r.id).length
+ let groups=groupByCo(vf.steps.flatMap((s,i)=>s.rows.map(r=>({...r,step:i+1}))))
+ $('stats').innerHTML=[countText(vf.steps.length,'step'),slots.length+' positions',staffCount+' named staff',slots.filter(r=>r.m).length+' mandatory',empty+' unassigned'].map(pill).join(' ')
+
+ $('diagram').previousElementSibling.querySelectorAll('button').forEach((b,j)=>b.className=j===mode?'primary':'')
+ let flags=[...vf.flags];if(empty)flags.push('Complete the unassigned positions before submission.')
+ let html='<h2 style="margin-top:22px">'+(mode?'People by company':'Step sequence')+'</h2>'+(flags.length?warn(flags.join(' · ')):'')
+ if(mode){
+  html+='<p>Each person appears once per company. Step numbers show every assignment, including repeated roles.</p>'
+  for(const [c,items] of groups){
+   let roster=new Map()
+   for(const a of items){let k=a.id||Symbol();if(!roster.has(k))roster.set(k,[]);roster.get(k).push(a)}
+   html+='<section>'+coTitle(c,items.length+' positions · '+items.filter(a=>a.m).length+' mandatory')+table('Person|Steps and participation',Array.from(roster.values()).map(aa=>[nameLabel(aa[0]),aa.map(r=>badge(r,'Step '+r.step+' · ')).join(' ')]))+'</section>'
+  }
+ }else{
+  html+='<p class=muted>Follow the steps from top to bottom. The response rule applies to the whole step, including all companies shown in it.</p><div class=track>'
+  vf.steps.forEach((a,i)=>{
+   let n=a.rows.filter(r=>r.m).length,txt=!a.rows.length?'Empty step':!n?'Any one participant must act':n===1?'The mandatory participant must act':'All '+n+' mandatory participants must act'
+   html+='<div class=node><b class=number>'+String(i+1).padStart(2,'0')+'</b><section><div class=row><h2 class=grow>'+E(a.role)+'</h2><span class=timing>'+countText(a.days,'day')+'</span></div><div class=condition>'+txt+'</div>'
+   for(const [c,items] of groupByCo(a.rows)){
+    html+=coTitle(c,countText(items.length,'position'))+'<div class=members>'+items.map(r=>'<div class=member>'+nameLabel(r)+badge(r,'')+'</div>').join('')+'</div>'
+   }
+   html+='</section></div>'
+  })
+  html+='</div>'
+ }
+ $('diagram').innerHTML=html
+}
+function nameLabel(r){return r.id?'<b>'+E(P.people[r.id]?.name||r.id)+'</b>':'<b class=vacant>Unassigned</b>'}
+function badge(r,prefix){return '<span class="tag '+(r.m?'must':'')+'">'+prefix+(r.m?'Mandatory':'Optional')+'</span>'}
+function flows(){return tools('Workflow templates',btn('Export all steps','exportSteps()')+(admin?primary('New template','workflow(-1)'):''))+'<section>'+flowTable(false)+'</section>'}
+function flowTable(only){keys=Object.keys(P.flows).filter(k=>!only||issues(P.flows[k]).length);return table('Template|Steps|Positions|Mandatory|Review|Open',keys.map((k,j)=>{let f=P.flows[k],r=rows(f);return [E(k),f.steps.length,r.length,r.filter(a=>a.m).length,issues(f).length?warn(issues(f).join(' · ')):pill('No flags'),btn('Visual','visual('+j+')')+' '+btn('Open','workflow('+j+')')]}))}
+function tail(){return can()?'<section><h2>Prepare change request</h2>'+(admin?'<label>Requesting company<select id=co>'+opts(companies,kind==='Manpower'?edit.co:U.co)+'</select></label>':'')+'<label>Reason and effective date<textarea id=reason></textarea></label>'+field('Confirm password to sign','pw','','password')+primary('Sign and send to QC','submitChange()')+'</section>':''}
+function person(j){
+ kind='Manpower';key=keys[j];edit=structuredClone((key&&P.people[key])||{name:'',co:U.co,job:'',email:'',active:true})
+ $('body').innerHTML=btn('Back','go(1)')+'<section><h1>'+E(edit.name||'New employee')+'</h1>'+field('Full name','name',edit.name)+'<label>Company<select id=company '+(!admin?'disabled':'')+'>'+opts(edit.co==='UNCONFIRMED'?['UNCONFIRMED',...companies]:companies,edit.co)+'</select></label>'+field('Designation','job',edit.job)+field('Procore email','email',edit.email)+'<label><input type=checkbox id=active '+(edit.active?'checked':'')+'> Active</label><h2>Affected templates</h2>'+impact(key).map(k=>pill(k)).join(' ')+'</section>'+tail()
+}
+function workflow(j){
+ kind='Workflow';key=keys[j];edit=structuredClone((key&&P.flows[key])||{flags:[],steps:[{days:0,role:'Submitter',rows:[],rule:''}]})
+ $('body').innerHTML=btn('Back','go(2)')+' '+primary('Visual preview','visual(-1)')+'<section>'+(key?'<h1>'+E(key)+'</h1>':field('New workflow name','name'))+issues(edit).map(warn).join('')+'<p>Review all steps. A step without mandatory members needs one response. Submitting confirms the recalculated rules.</p></section><div id=steps></div>'+(admin?btn('Add approval step','addStep()'):'')+tail();steps();window.scrollTo(0,0)
+}
+function addStep(){edit.steps.push({days:0,role:'Approver',rows:[],rule:''});steps()}
+function steps(){
+ $('steps').innerHTML=edit.steps.map((a,j)=>'<section class=step><div class=row><h2 class=grow>Step '+(j+1)+' · '+a.role+'</h2>'+pill(rule(a))+' Days <input type=number style="width:90px" min=0 max=365 value="'+a.days+'" '+(admin?'':'disabled')+' onchange="edit.steps['+j+'].days=+this.value">'+(admin&&j?btn('Delete step','edit.steps.splice('+j+',1);steps()'):'')+'</div><p class=muted>Source rule · '+E(a.rule||'None')+'</p>'+a.rows.map((r,k)=>{
+ let ref='edit.steps['+j+'].rows['+k+']',ok=admin||U.role==='DC'&&r.co===U.co
+ return '<div class=row style="margin:6px 0">'+(ok?'<select class=grow onchange="choose('+j+','+k+',this.value)"><option value="">Select employee</option>'+Object.entries(P.people).filter(([id,v])=>v.active&&(admin||v.co===U.co)).map(([id,v])=>'<option value="'+E(id)+'" '+(id===r.id?'selected':'')+'>'+E(v.name+' · '+v.co)+'</option>').join('')+'</select>':'<span class=grow>'+E(P.people[r.id]?.name||'Unassigned')+'</span>')+pill(r.co)+'<label><input type=checkbox '+(r.m?'checked':'')+' '+(ok?'':'disabled')+' onchange="'+ref+'.m=this.checked;steps()"> Mandatory</label>'+(ok?btn('Remove','edit.steps['+j+'].rows.splice('+k+',1);steps()'):'')+'</div>'
+ }).join('')+(can()?btn('Add participant','addRow('+j+')'):'')+'</section>').join('')
+}
+function choose(j,k,id){Object.assign(edit.steps[j].rows[k],{id,co:P.people[id]?.co||U.co});steps()}
+function addRow(j){edit.steps[j].rows.push({id:'',co:U.co,m:false});steps()}
+async function submitChange(){
+ let old=key?(kind==='Workflow'?P.flows[key]:P.people[key]):null
+ if(kind==='Manpower')Object.assign(edit,{name:val('name'),co:val('company'),email:val('email'),job:val('job'),active:$('active').checked})
+ let k=key||(kind==='Manpower'?edit.name.toUpperCase():val('name'))
+ await call('submit',{key:k,kind,after:edit,before:old||null,reason:val('reason'),pw:$('pw').value,co:admin?val('co'):U.co});await load(3);msg('Submitted for QC review')
+}
+function queue(short=false){return (short?'<h2>Latest requests</h2>':tools('Change requests'))+'<section>'+(requests.length?table('Reference|Company|Type|Record|Status|Open',requests.slice(0,short?5:undefined).map((q,j)=>[E(q.ref),E(q.co),q.kind,E(q.key),pill(q.status),btn('Review','detail('+j+')')])):'No requests recorded. Open Manpower or Workflows to prepare a change.')+'</section>'}
+function diff(q){
+ let a=q.before,b=q.after
+ if(q.kind==='Manpower')return table('Field|Current at submission|Proposed',Object.keys(b).map(k=>[E(k),E(a?.[k]),a?.[k]===b[k]?E(b[k]):pill(b[k])]))+'<p>Affected templates · '+Object.entries(q.impact).map(([k,v])=>E(k)+' (steps '+v.join(', ')+')').join(' · ')+'</p>'
+ function show(t){return t?E(t.days)+' days · '+E(t.rule)+'<br>'+t.rows.map(r=>E(q.labels[r.id]||'Unassigned')+' · '+E(r.co)+(r.m?' ✔':'')).join('<br>'):'—'}
+ return table('Step|Current at submission|Proposed',Array.from({length:Math.max(a?.steps.length||0,b.steps.length)},(_,j)=>{let l=a?.steps[j],r=b.steps[j];return [j+1,show(l),JSON.stringify(l)===JSON.stringify(r)?show(r):'<div class=diff>'+show(r)+'</div>']}))
+}
+function detail(j){
+ let q=requests[j],z=q.status,ok=U.role===z||admin&&['Authorization','Implementation'].includes(z),back=admin&&!['Returned','Closed'].includes(z)
+ $('body').innerHTML='<div class=row>'+btn('Back','go(3)')+btn('Print / Save PDF','print()')+(q.signs.some(v=>v[3]==='PM'&&v[4].startsWith('Approved'))?btn('Signed PDF','attachment('+j+')'):'')+'</div><section><small>PMW / '+E(q.ref)+' / '+E(q.co)+'</small><h1>'+E(q.key)+'</h1>'+pill(z)+(q.revision?' · Revision '+q.revision:'')+'<p>'+E(q.reason)+'</p>'+diff(q)+'</section><section><h2>Sign-off history</h2>'+table('Time|Account|Name|Role|Action',q.signs.map(v=>v.map(E)))+'</section>'+((ok||back)?'<section class=hide><h2>'+z+'</h2>'+field('Review comment or Procore confirmation reference','note')+(z==='PM'&&ok?field('Attach the signed company PDF (8 MB maximum)','pdf','','file'):'')+field('Confirm your password','pw','','password')+(ok?primary(({QC:'Sign QC review',PM:'Approve and submit',Authorization:'Verify and authorize',Implementation:'Confirm implemented and close'})[z],'advance('+j+',false)'):'')+' '+btn('Return with comments','advance('+j+',true)')+'</section>':'')
+ window.scrollTo(0,0)
+}
+async function attachment(j){let ref=requests[j].ref;download(await call('pdf',{ref}),ref+'-signed.pdf')}
+async function advance(j,ret){let file='',f=$('pdf')?.files[0];if(!ret&&f){if(f.size>8000000)return msg('PDF exceeds 8 MB');file=await new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(f)})}
+ await call(ret?'return':'approve',{ref:requests[j].ref,note:val('note'),pw:$('pw').value,file});await load(3);msg('Recorded')}
+function account(){return '<section><h2>'+E(U.name)+' · '+E(U.co)+'</h2>'+field('Current password','pw','','password')+field('New password (12+ characters)','newpw','','password')+btn('Change password and sign out','password()')+'</section>'}
+async function password(){await call('password',{pw:$('pw').value,new:$('newpw').value});gate()}
+function settings(){return '<h1>Administration</h1><section><div class=row>'+primary('Back up database','backup()')+'<input id=project placeholder="New project code">'+btn('Create project','projectAdd()')+'</div></section><section><h2>Create account for '+E(pr)+'</h2><p>Use the exact company label assigned in the workflow. QC and PM must match the requester’s company.</p><div class=row>'+field('Username','login')+field('Full name','name')+field('Company label','company',U.co)+'<select id=role>'+opts(['DC','QC','PM'])+'</select>'+field('Password (12+ characters)','pw','','password')+primary('Add user','userAdd()')+'</div></section><section>'+table('Account|Name|Project|Company|Role|Access',S.users.map((u,j)=>[E(u.login),E(u.name),E(u.project),E(u.co),E(u.role),u.role==='Admin'?'Owner':btn('Remove','removeUser('+j+')')]))+'</section>'}
+async function removeUser(j){if(confirm('Remove this account and sign everyone out?')){await call('remove',{login:S.users[j].login});gate()}}
+async function projectAdd(){await call('project',{pr:val('project')});await load(5)}
+async function userAdd(){await call('user',{login:val('login'),name:val('name'),co:val('company').toUpperCase(),role:val('role'),pw:$('pw').value});await load(5);msg('Account created')}
+async function backup(){msg('Saved '+(await call('backup')).path)}
+function audit(){return tools('All projects · Audit log')+'<section>'+table('Time|Account|Event',S.events.slice().reverse().map(v=>v.map(E)))+'</section>'}
+gate()
+</script></html>
